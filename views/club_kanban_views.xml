@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Kanban para Clubes -->
+    <record id="view_club_kanban" model="ir.ui.view">
+        <field name="name">res.partner.club.kanban</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="logo"/>
+                <field name="session_count"/>
+                <field name="total_matches"/>
+                <field name="player_count"/>
+                <field name="last_activity"/>
+                <field name="is_club"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click" groups="base.group_user">
+                            <div class="o_kanban_image">
+                                <t t-if="record.logo.raw_value">
+                                    <img t-att-src="'data:image/png;base64,%s' % record.logo.raw_value" alt="Logo" class="o_image_64_cover"/>
+                                </t>
+                                <t t-else="">
+                                    <div class="o_kanban_image_fill o_kanban_image_fill_icon">
+                                        <i class="fa fa-building-o"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div t-if="record.city.raw_value" class="text-muted">
+                                    <i class="fa fa-map-marker"/> <field name="city"/>
+                                </div>
+                                <div class="o_kanban_record_subtitle mt-2">
+                                    <div class="row small">
+                                        <div class="col-6">
+                                            <i class="fa fa-calendar"/> <field name="session_count"/> sesiones
+                                        </div>
+                                        <div class="col-6">
+                                            <i class="fa fa-trophy"/> <field name="total_matches"/> partidas
+                                        </div>
+                                        <div class="col-6 mt-1">
+                                            <i class="fa fa-users"/> <field name="player_count"/> jugadores
+                                        </div>
+                                        <div class="col-6 mt-1">
+                                            <i class="fa fa-clock-o"/> <field name="last_activity"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div t-if="record.phone.raw_value" class="text-muted small mt-1">
+                                    <i class="fa fa-phone"/> <field name="phone"/>
+                                </div>
+                                <div class="o_kanban_record_bottom mt-2">
+                                    <a type="object" name="action_refresh_club_players_stats" class="btn btn-sm btn-primary">
+                                        <i class="fa fa-users"/> View Players
+                                    </a>
+                                    <a type="object" name="action_view_sessions" class="btn btn-sm btn-primary">
+                                        <i class="fa fa-calendar"/> View Sessions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista Tree para Clubes -->
+    <record id="view_club_tree" model="ir.ui.view">
+        <field name="name">res.partner.club.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Clubs">
+                <field name="name" string="Club Name"/>
+                <field name="session_count" string="Sessions"/>
+                <field name="total_matches" string="Matches"/>
+                <field name="player_count" string="Players"/>
+                <field name="last_activity" string="Last Activity"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Acción para mostrar clubes -->
+    <record id="action_club_view" model="ir.actions.act_window">
+        <field name="name">Clubs</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_club', '=', True)]</field>
+        <field name="context">{'search_default_is_club': 1, 'default_is_club': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first club
+            </p>
+            <p>
+                Clubs are the heart of domino communities. Create a club to start managing sessions, players and matches.
+            </p>
+        </field>
+        <field name="view_ids" eval="[(5, 0, 0),
+        (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_club_kanban')}),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('view_club_tree')}),
+        (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+    </record>
+
+    <!-- Acción para ver sesiones de un club específico - VERSIÓN SIMPLIFICADA -->
+    <record id="action_club_sessions_from_club" model="ir.actions.act_window">
+        <field name="name">Sessions</field>
+        <field name="res_model">club.session</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('club_id', '=', active_id)]</field>
+        <field name="context">{'default_club_id': active_id}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first session for this club
+            </p>
+        </field>
+        <field name="view_ids" eval="[(5, 0, 0),
+        (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_club_kanban')}),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('view_club_tree')}),
+        (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+    </record>
+
+    <!-- Búsqueda para clubes -->
+    <!-- <record id="view_club_search" model="ir.ui.view">
+        <field name="name">res.partner.club.search</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='type_company']" position="after">
+                <filter name="filter_clubs" string="Clubs" domain="[('is_club','=',True)]"/>
+            </xpath>
+        </field>
+    </record> -->
+</odoo>

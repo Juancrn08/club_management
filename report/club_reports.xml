@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Plantilla del reporte PDF -->
+        <template id="report_club">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h2>Club Report: <span t-field="doc.name"/></h2>
+                            
+                            <!-- Información básica -->
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <strong>Contact Information</strong>
+                                    <p t-if="doc.city">City: <span t-field="doc.city"/></p>
+                                    <p t-if="doc.phone">Phone: <span t-field="doc.phone"/></p>
+                                    <p t-if="doc.email">Email: <span t-field="doc.email"/></p>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Statistics</strong>
+                                    <p>Total Sessions: <span t-field="doc.session_count"/></p>
+                                    <p>Total Matches: <span t-field="doc.total_matches"/></p>
+                                    <p>Total Players: <span t-field="doc.player_count"/></p>
+                                    <p>Last Activity: <span t-field="doc.last_activity"/></p>
+                                </div>
+                            </div>
+
+                            <!-- Sesiones recientes -->
+                            <h3 class="mt-4">Recent Sessions</h3>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Session Name</th>
+                                        <th>Matches</th>
+                                        <th>Players</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.session_ids[:5]" t-as="session">
+                                        <td><span t-field="session.date"/></td>
+                                        <td><span t-field="session.name"/></td>
+                                        <td><span t-field="session.total_matches"/></td>
+                                        <td><span t-field="session.total_players"/></td>
+                                        <td><span t-field="session.state"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <!-- Acción del reporte -->
+        <record id="action_club_report" model="ir.actions.report">
+            <field name="name">Club Report</field>
+            <field name="model">res.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">club_management.report_club</field>
+            <field name="report_file">club_management.report_club</field>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

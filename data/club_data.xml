@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequences -->
+        <record id="seq_club_session" model="ir.sequence">
+            <field name="name">Club Session</field>
+            <field name="code">club.session</field>
+            <field name="prefix">SES</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_club_team" model="ir.sequence">
+            <field name="name">Club Team</field>
+            <field name="code">club.team</field>
+            <field name="prefix">TEAM</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

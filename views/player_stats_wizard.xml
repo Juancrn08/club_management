@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_player_vs_player_wizard_form" model="ir.ui.view">
+        <field name="name">player.vs.player.wizard.form</field>
+        <field name="model">player.vs.player.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Estadísticas contra otros jugadores">
+                <group>
+                    <field name="player_id" readonly="1"/>
+                </group>
+                <field name="line_ids">
+                    <list string="Resumen">
+                        <field name="opponent_id"/>
+                        <field name="matches_played"/>
+                        <field name="wins"/>
+                        <field name="losses"/>
+                        <field name="win_rate" widget="percentage"/>
+                    </list>
+                </field>
+                    
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pair_vs_player_wizard_form" model="ir.ui.view">
+        <field name="name">pair.vs.player.wizard.form</field>
+        <field name="model">pair.vs.player.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Estadísticas de la pareja contra jugadores">
+                <group>
+                    <field name="pair_id" readonly="1"/>
+                </group>
+                <field name="line_ids">
+                    <list string="Resumen">
+                        <field name="opponent_id"/>
+                        <field name="matches_played"/>
+                        <field name="wins"/>
+                        <field name="losses"/>
+                        <field name="win_rate" widget="percentage"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

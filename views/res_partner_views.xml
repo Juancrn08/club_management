@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Hacer invisible todo lo relacionado con compañías -->
+    <record id="view_partner_form_inherit_hide_company_stuff" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.hide.company.stuff</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ocultar el campo is_company -->
+            <xpath expr="//field[@name='is_company']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Ocultar el campo company_type (selector de tipo) -->
+            <xpath expr="//field[@name='company_type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Ocultar el campo parent_id (pertenencia a compañía) -->
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Ocultar el botón de crear compañía -->
+            <xpath expr="//button[@name='create_company']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Asegurar que el campo individual sea siempre visible -->
+            <xpath expr="//field[@id='individual']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            
+            <!-- Asegurar que el campo de compañía esté siempre invisible -->
+            <xpath expr="//field[@id='company']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+
+    <!-- 2. Ocultar campos innecesarios (teléfono, email, etc) -->
+    <record id="view_partner_form_inherit_hide_fields" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.hide.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ocultar pestañas completas -->
+            <xpath expr="//page[@name='internal_notes']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Ocultar campos individuales -->
+            <xpath expr="//field[@name='function']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='title']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Ocultar campos de dirección -->
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street2']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='city']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='zip']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- Ocultar campos de compañía/idioma/avatar -->
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Al cambiar is_player, forzar is_company=False -->      
+            <xpath expr="//field[@name='lang']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='image_1920']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+
+    <!-- 3. Ocultar chatter -->
+    <record id="view_partner_form_inherit_hide_chatter" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.hide.chatter</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//chatter" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Ocultar span Address y campo type -->
+    <record id="view_partner_form_inherit_hide_address_label" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.hide.address.label</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ocultar el span completo por su name="address_name" -->
+            <xpath expr="//span[@name='address_name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+            <!-- También ocultar el campo type si es necesario -->
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+
+    <!-- 4. Vista de árbol: SOLO nombre (usando inherit_id correcto) -->
+    <record id="view_partner_tree_inherit_hide_fields" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.hide.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ocultar todos los campos excepto complete_name -->
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='city']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+
+        <!-- 5. Tu pestaña Club/Player (CORREGIDA) -->
+    <record id="view_partner_form_inherit_club" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.club</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="before">
+                <page string="Club/Player" name="club_tab">
+                    <group>
+                        
+                        <field name="is_player"/>
+                        <field name="is_club"/>
+                        <field name="is_company" invisible="1"/>
+                        
+                    </group>
+                    
+                    <!-- Club specific fields - CORREGIDO -->
+                    <group invisible="not is_club">
+                        <group string="Club Information">
+                            <field name="player_ids" widget="many2many" 
+                                domain="[('is_player', '=', True)]"
+                                options="{'no_create': True}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="total_games_played"/>
+                                </list>
+                            </field>
+                            <!-- Botón para crear jugadores desde el club -->
+                            <button name="action_create_player" 
+                                    string="Create Player" 
+                                    type="object" 
+                                    class="btn-primary mt-2"
+                                    icon="fa-plus"
+                            />
+                        </group>
+                    </group>
+                    
+                    <!-- Player statistics -->
+                    <group invisible="not is_player">
+                        <group string="Player Statistics">
+                            <field name="total_games_played"/>
+                            <field name="total_games_won"/>
+                            <field name="win_rate" widget="percentage"/>
+                            <!-- AÑADIR: Clubes a los que pertenece -->
+                            <field name="club_ids" widget="many2many_tags" string="Member of Clubs"/>
+                            <button name="action_show_player_vs_player_stats" string="Vs Other Players" type="object" class="btn-secondary"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 6. Search View for Players -->
+    <record id="view_res_partner_search_inherit_club" model="ir.ui.view">
+        <field name="name">res.partner.search.inherit.club</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='type_company']" position="after">
+                <separator/>
+                <filter name="filter_players" string="Players" domain="[('is_player','=',True)]"/>
+                <filter name="filter_clubs" string="Clubs" domain="[('is_club','=',True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

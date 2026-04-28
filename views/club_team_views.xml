@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View - usa list en XML -->
+    <record id="view_club_team_tree" model="ir.ui.view">
+        <field name="name">club.team.list</field>
+        <field name="model">club.team</field>
+        <field name="type">list</field> 
+        <field name="arch" type="xml">
+            <list string="Teams">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="club_id"/>
+                <field name="member_ids" widget="many2many_tags"/>
+                <field name="total_games_played"/>
+                <field name="total_games_won"/>
+                <field name="team_elo" groups="club_management.group_club_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_club_team_form" model="ir.ui.view">
+        <field name="name">club.team.form</field>
+        <field name="model">club.team</field>
+        <field name="arch" type="xml">
+            <form string="Team">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Team Name..."/>
+                        </h1>
+                        <h2>
+                            <field name="code" placeholder="Team Code..."/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="club_id" options="{'no_create': True}"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="total_games_played"/>
+                            <field name="total_games_won"/>
+                            <field name="team_elo" groups="club_management.group_club_manager"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Members">
+                            <field name="member_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description">
+                            <field name="description" nolabel="1"/>
+                        </page>
+                    </notebook>
+                    <button name="action_show_pair_vs_player_stats" string="Vs Players" type="object" class="btn-primary"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_club_team_search" model="ir.ui.view">
+        <field name="name">club.team.search</field>
+        <field name="model">club.team</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="club_id"/>
+                <field name="member_ids"/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Club" name="group_club" context="{'group_by':'club_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action - usa tree en view_mode -->
+    <record id="action_club_team" model="ir.actions.act_window">
+        <field name="name">Teams</field>
+        <field name="res_model">club.team</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
